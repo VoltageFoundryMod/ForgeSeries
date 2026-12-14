@@ -153,7 +153,7 @@ For support and inquiries, please open an issue on the [GitHub repository](https
 
 ## Development
 
-If you want to build and develop for the module, check [this file](Building-Developing.md) for more information.
+To build the firmware and the VCV Rack plugin yourself, see [Building](../../README.md#building) in the repository's README.
 
 ## Acknowledgements
 
