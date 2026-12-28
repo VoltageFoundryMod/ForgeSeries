@@ -25,7 +25,7 @@ Check it out on [ModularGrid](https://modulargrid.net/e/voltage-foundry-modular-
 - **Persistent settings** — the selected mode and all parameters are saved automatically and restored at power-up.
 - **Signal pass-through** — both inputs are buffered and copied to the outputs so the scope can sit in the middle of a patch.
 
-The current hardware design supports input signals from 0 to 5V, and the outputs are also 0-5V. The module is intended for visualization and not for high precision measurements. The VCV Rack plugin module can be set to accept CV signals in the range of 0 to 5V like the hardware, -5 to +5V or 0 to 10V for more flexibility. The hardware might support other input/output ranges in the future but for now, voltages higher than 5V will be clipped and voltages lower than 0V will be ignored.
+The current hardware design supports input signals from 0 to 5V, and the outputs are also 0-5V. The module is intended for visualization and not for high precision measurements. You can set the VCV Rack plugin module to accept CV signals in the range of 0 to 5V like the hardware, -5 to +5V or 0 to 10V for more flexibility. The hardware might support other input/output ranges in the future. For now, it clips voltages higher than 5V and ignores voltages lower than 0V.
 
 ## Display Modes
 
@@ -33,7 +33,7 @@ The current hardware design supports input signals from 0 to 5V, and the outputs
 
 ![Dual Trace Scope](./images/display/DualTrace.png)
 
-Displays IN1 and IN2 simultaneously as two rolling traces — ideal for slow signals like LFOs and envelopes. Each trace has its own vertical offset (`Off1` / `Off2`) so the channels can be separated on screen; the vertical scale (`Vert`) and timebase (`Time`) are shared.
+Displays IN1 and IN2 simultaneously as two rolling traces — ideal for slow signals like LFOs and envelopes. Each trace has its own vertical offset (`Off1` / `Off2`) so you can separate the channels on screen. The traces share the vertical scale (`Vert`) and timebase (`Time`).
 
 ### Single (audio-rate scope)
 
@@ -71,15 +71,15 @@ Plots IN1 against IN2 (IN1 = X, IN2 = Y) like a scope in X-Y mode — useful for
 
 ![Tuner and frequency meter](./images/display/Tuner.png)
 
-Measures the frequency of the selected input (`Chan`: CH1 or CH2) and shows a large Hz readout, the nearest note name and octave, and a cents-deviation bar for tuning oscillators. The readout blanks when the signal is too small to measure.
+Measures the frequency of the selected input (`Chan`: CH1 or CH2) for tuning oscillators. It shows a large Hz readout, the nearest note name and octave, and a cents-deviation bar. The readout blanks when the signal is too small to measure.
 
 ## Controls
 
 Turning the encoder opens the settings overlay for the current mode. The overlay hides itself about 5 seconds after the last interaction.
 
 - **Turn** — move the cursor through the parameter list.
-- **Click** — start editing the selected parameter; turn to change the value, click again to stop editing. (On/off rows like `Info` toggle directly with a click, and `Boot` acts immediately.)
-- **Long press (~1 s)** — freeze / unfreeze the display. A `HOLD` indicator is shown while frozen; new samples are ignored until unfrozen.
+- **Click** — start editing the selected parameter. Turn to change the value, and click again to stop editing. (On/off rows like `Info` toggle directly with a click, and `Boot` acts immediately.)
+- **Long press (~1 s)** — freeze / unfreeze the display. The screen shows a `HOLD` indicator while frozen. The module ignores new samples until you unfreeze it.
 
 ### Parameters
 
@@ -101,7 +101,7 @@ Turning the encoder opens the settings overlay for the current mode. The overlay
 
 All settings (mode included) are saved automatically about 5 seconds after the last change and restored on the next power-up.
 
-`Boot` hands the hardware back to the module selector, so you can run a different Forge module — or the calibration wizard — without power-cycling. ForgeView flushes its pending settings save first, then the module reboots into the selector. Holding the encoder for two seconds does the same thing, but that gesture is also the freeze-frame long-press, so the menu row is the unambiguous way. The row is absent in the VCV Rack plugin, which has no selector to return to.
+`Boot` hands the hardware back to the module selector, so you can run a different Forge module — or the calibration wizard — without power-cycling. ForgeView flushes its pending settings save first, then the module reboots into the selector. Holding the encoder for two seconds does the same thing. But that gesture is also the freeze-frame long-press, so the menu row is the unambiguous way. The row is absent in the VCV Rack plugin, which has no selector to return to.
 
 ## Operation
 
@@ -112,7 +112,7 @@ All settings (mode included) are saved automatically about 5 seconds after the l
 - **OUT 1 / 2**: Buffered copies of IN1 and IN2 (0-5V)
 - **OUT 3 / 4**: Additional buffered copies of IN1 and IN2 (0-5V)
 
-The signals from IN1 and IN2 are sampled and copied to the outputs (IN1 to OUT1 and OUT3, IN2 to OUT2 and OUT4), so the module can be patched inline as a buffered multiple. Do not expect high resolution and accuracy on the outputs or the display. The module is intended for visualization and not for high precision measurements. The outputs might not perfectly match the inputs since they are software processed and not electronically buffered and connected (specially with audio material).
+The module samples the signals from IN1 and IN2 and copies them to the outputs (IN1 to OUT1 and OUT3, IN2 to OUT2 and OUT4). You can therefore patch it inline as a buffered multiple. Do not expect high resolution and accuracy on the outputs or the display. The module is intended for visualization and not for high precision measurements. The outputs might not perfectly match the inputs since they are software processed and not electronically buffered and connected (specially with audio material).
 
 ## VCV Rack Plugin
 
@@ -130,11 +130,16 @@ A [VCV Rack](https://vcvrack.com/) version of the module, sharing the same engin
 
 - **No Power**: Ensure the module is properly connected to the power supply and the power jumper is set correctly.
 - **No Output**: Verify the board connections and output settings and ensure the module is not stopped.
-- **Display frozen**: Check for the `HOLD` indicator — a long press of the encoder freezes the display; long-press again to resume.
+- **Display frozen**: Check for the `HOLD` indicator. A long press of the encoder freezes the display. Long-press again to resume.
 
 ## Powering
 
-The module uses only 5V internally. This can be provided directly by a Eurorack supply with a 5V rail, or taken from the 12V line and converted to 5V on-board. The source is selected with an on-board jumper: closing the center pin to **INT REG** takes power from the Eurorack 12V supply, while closing the center pin to **EURO** takes power from the 5V rail (requires a 16-pin cable). It can also be powered from the USB-C jack on the microcontroller board.
+The module uses only 5V internally. This can be provided directly by a Eurorack supply with a 5V rail, or taken from the 12V line and converted to 5V on-board. An on-board jumper selects the source:
+
+- Close the center pin to **INT REG** to take power from the Eurorack 12V supply.
+- Close the center pin to **EURO** to take power from the 5V rail (requires a 16-pin cable).
+
+It can also be powered from the USB-C jack on the microcontroller board.
 
 **Never connect both the Eurorack power and the USB-C power at the same time**. The module might be damaged or even damage your computer if both are connected. The module is designed to be powered from either source, not both.
 
@@ -165,8 +170,8 @@ Thanks for the inspiration!
 Source code is GPL-3.0-or-later — see the
 [LICENSE](https://github.com/VoltageFoundryMod/ForgeSeries/blob/main/LICENSE) in the source repository.
 
-Panel designs, graphics, module names and the Voltage Foundry Modular brand are
-copyright and are not covered by that licence; see
+Panel designs, graphics, module names and the Voltage Foundry Modular brand are copyright, and
+that licence does not cover them. See
 [LICENSE-ASSETS.md](https://github.com/VoltageFoundryMod/ForgeSeries/blob/main/LICENSE-ASSETS.md).
 
 ---

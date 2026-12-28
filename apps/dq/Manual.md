@@ -5,8 +5,8 @@
 ## Introduction
 
 NoteForge quantizes analog control voltages into musical notes. It has two fully
-independent quantizers: each takes a pitch CV, snaps it to a scale you can edit
-note by note, and emits a quantized CV plus a gate or envelope.
+independent quantizers. Each takes a pitch CV and snaps it to a scale you can
+edit note by note. It then emits a quantized CV plus a gate or envelope.
 
 Part of the **Forge** series of modules, which share a single hardware platform
 based on the Seeed XIAO RP2040. The hardware schematics and design files are
@@ -64,7 +64,7 @@ Check it out on [ModularGrid](https://modulargrid.net/e/voltage-foundry-modular-
 The home screen shows one piano keyboard per channel:
 
 - **Filled key** — the note is in the channel's scale.
-- **Outlined key** — the note is excluded; incoming CV never lands on it.
+- **Outlined key** — the note is excluded. Incoming CV never lands on it.
 - **Dotted key** — the note the channel is playing right now.
 
 The column on the right of each keyboard shows the selected scale, the root and
@@ -72,7 +72,7 @@ octave offset, and the live note. The live note is drawn inverted while that
 channel's gate/envelope is running.
 
 Turning the encoder walks across the 12 keys of channel 1, then the 12 keys of
-channel 2 — the arrow between the keyboards points up at a channel 1 key and
+channel 2. The arrow between the keyboards points up at a channel 1 key and
 down at a channel 2 key. **Click to toggle** the note under the cursor. Keep
 turning past the last key to reach the menu pages.
 
@@ -91,7 +91,7 @@ Turning the encoder past the keyboards steps through:
 | SETTINGS  | Screen timeout, boot menu                                     |
 | PRESETS   | Preset slot, save, load, load defaults                        |
 
-A **hollow arrow** means the row is selected; **click** to start editing and the
+A **hollow arrow** means the row is selected. **Click** to start editing and the
 arrow fills in. Turn to change the value, click again to confirm. Spinning the
 encoder quickly accelerates the change. A dot in the top-left corner means there
 are unsaved changes.
@@ -103,18 +103,17 @@ disable it on the SETTINGS page).
 
 Changing **SCALE** or **ROOT** on the SCALES page writes straight into that
 channel's note mask — there is nothing to confirm. Scrolling through the scales
-with a CV patched is therefore audible: you hear each one as you land on it, and
+with a CV patched is therefore audible. You hear each one as you land on it, and
 the keyboard screen redraws to match.
 
-The note mask stays the source of truth for what the quantizer plays, so you are
+The note mask stays the source of truth for what the quantizer plays. You are
 free to toggle individual keys on the keyboard screen afterwards and build
 something that is not a named scale at all. The trade-off is that touching SCALE
 or ROOT again rebuilds the mask and replaces those manual edits — so hand-edit
 _after_ picking the scale, not before.
 
 If you switch every note off, the channel falls back to chromatic rather than
-freezing — the sounding note is marked with a small dot so it is obvious what
-happened.
+freezing. A small dot marks the sounding note so it is obvious what happened.
 
 ### Gate and envelope
 
@@ -144,16 +143,16 @@ Each channel drives its GATE jack in one of three modes:
 
 #### Why SETTLE exists
 
-When the input jumps between two distant notes it does not arrive at the ADC as
-a clean step: the input smoothing takes a few loop iterations to converge, and a
+When the input jumps between two distant notes, it does not arrive at the ADC as
+a clean step. The input smoothing takes a few loop iterations to converge. A
 quantizer that simply follows its input plays every note it crosses on the way.
 That is heard as a short sweep up to the target note rather than a clean jump.
 
 SETTLE requires a new note to hold for a given time before the output follows.
-The transient notes are each held for well under a millisecond, so none of them
-survives the window and the output steps straight from the old note to the new
+The module holds each transient note for well under a millisecond, so none of
+them survives the window. The output steps straight from the old note to the new
 one. An input that genuinely _is_ moving slowly still plays every note it passes
-through, because each one holds for longer than the window — so this is a
+through, because each one holds for longer than the window. This is a
 de-glitcher, not a slew limiter.
 
 The default is 5 ms. Set it to 0 for the old immediate-follow behaviour, or
@@ -161,7 +160,7 @@ raise it if your source is noisy or slewed.
 
 > This replaces the SENS (sensitivity) control from earlier firmware. SENS was a
 > gain trim on the incoming pitch CV, which is the wrong tool once the
-> calibration wizard has fitted the input scale properly — any setting other than
+> calibration wizard has fitted the input scale properly. Any setting other than
 > unity detunes the module and makes it quantize to the wrong note.
 
 ### Sample & hold
@@ -174,13 +173,13 @@ Each channel's pitch **MODE** decides _when_ the output is allowed to move:
 
 In `S&H` nothing the input does between triggers reaches the jack: no sweeps, no
 drift from a slewed source, no chatter from a noisy one. It is the unconditional
-version of what SETTLE does statistically, and it is what you want when the
-pitch comes from something that moves continuously — an LFO, a slew limiter, a
-hand on a joystick.
+version of what SETTLE does statistically. It is what you want when the pitch
+comes from something that moves continuously, such as an LFO, a slew limiter, or
+a hand on a joystick.
 
 SETTLE keeps working in this mode, as the _sample delay_. A sequencer puts out
 its pitch and its gate at the same instant, so at the moment of the trigger the
-pitch CV may still be in transit; SETTLE is how long the module waits after the
+pitch CV may still be in transit. SETTLE is how long the module waits after the
 edge before believing what it reads. The default 5 ms is a good starting point.
 
 The first reading after power-on is latched immediately, so the module is never
@@ -190,33 +189,34 @@ silent waiting for a trigger that has not arrived yet.
 
 On the ROUTING page, **IN2 ROLE** hands IN 2 over to a transposition CV:
 
-- **PITCH** (default) — IN 2 is channel 2's pitch input; normal dual quantizer.
+- **PITCH** (default) — IN 2 is channel 2's pitch input. This is the normal dual
+  quantizer.
 - **TRANSP** — IN 2 becomes a transposition CV, and **channel 2 quantizes IN 1**
   alongside channel 1.
 
-That second part is the point of the mode: rather than losing a quantizer, you
-get two voicings of the same melody — different scales, octaves and envelopes on
-each channel — transposed together in real time.
+That second part is the point of the mode. Rather than losing a quantizer, you
+get two voicings of the same melody, transposed together in real time. Each
+channel can have different scales, octaves and envelopes.
 
 **TR RANGE** sets how far the CV reaches: `+7`, `+12`, `-7/+7` or `-12/+12`, in
 scale degrees. **CH1 TRANSP** and **CH2 TRANSP** decide which channels follow
-it; transposing only channel 2 against a static channel 1 is often the most
+it. Transposing only channel 2 against a static channel 1 is often the most
 musical setting.
 
 Transposition is measured in **scale degrees, not semitones**. +2 degrees in a
-major scale is a third; in a pentatonic scale it is a fourth. The result is
+major scale is a third. In a pentatonic scale it is a fourth. The result is
 therefore always a note of the scale, which semitone transposition could not
 guarantee. Transposing past either end of the range clamps rather than wrapping,
 so a small change in CV never produces a multi-octave jump.
 
 The unipolar ranges are listed first and `+7` is the default deliberately: at
 0 V they transpose by nothing. The hardware has no switched jacks and cannot
-tell an unpatched input from one sitting at 0 V, so the safe rest state is "no
-transposition" rather than "transposed all the way down".
+tell an unpatched input from one sitting at 0 V. The safe rest state is
+therefore "no transposition" rather than "transposed all the way down".
 
 While a channel is following the transpose CV, the second line of its keyboard
 info column shows the live transposition (`T+3`) in place of the root and
-octave — a mode that rewrites every note should never be invisible.
+octave. A mode that rewrites every note should never be invisible.
 
 ### Presets
 
@@ -227,8 +227,8 @@ loading your slot again.
 
 ### Switching modules
 
-`BOOT MENU` on the SETTINGS page hands the hardware back to the module selector,
-so you can run a different Forge module — or the calibration wizard — without
+`BOOT MENU` on the SETTINGS page hands the hardware back to the module selector.
+You can then run a different Forge module, or the calibration wizard, without
 power-cycling. NoteForge flushes anything it owes to flash first, then the module
 reboots into the selector. Holding the encoder for two seconds does the same
 thing from anywhere in the menu.
@@ -236,7 +236,7 @@ thing from anywhere in the menu.
 ## Calibration
 
 Pitch accuracy is the entire job of a quantizer, so calibration matters more here
-than on other modules: an uncalibrated ADC gain error drifts the output off by a
+than on other modules. An uncalibrated ADC gain error drifts the output off by a
 semitone or more toward the top of the range.
 
 **Hold the encoder button while powering on** to open the module selector, then
@@ -246,15 +246,16 @@ two seconds). The six-step wizard:
 
 1. All outputs go to full scale — adjust each on-board trimmer until the jack
    reads 5.00 V on a multimeter.
-2. All outputs go to the ideal 1 V code — measure each jack (named OUT 1 – OUT 4,
-   which are NoteForge's CV 1, CV 2, GATE 1, GATE 2) and dial the reading in with
-   the encoder. This captures the op-amp offset the trimmer leaves.
+2. All outputs go to the ideal 1 V code. Measure each jack and dial the reading
+   in with the encoder. The jacks are named OUT 1 – OUT 4, which are NoteForge's
+   CV 1, CV 2, GATE 1, GATE 2. This captures the op-amp offset the trimmer
+   leaves.
 3. – 6. Apply an external 1 V and then 3 V reference to each CV input and click
    when the reading is stable.
 
 The result is stored in `/cal.bin`, separately from the preset slots, and
 **survives firmware updates**. Calibration describes the board rather than any
-one module, so a single run covers all of them and you only need to re-run it if
+one module, so a single run covers all of them. You only need to re-run it if
 the hardware changes.
 
 ## Firmware Update
@@ -269,7 +270,7 @@ the hardware changes.
 
 ### No output on CV 1 / CV 2
 
-- Check the input CV is within 0–5 V; anything below 0 V reads as 0.
+- Check the input CV is within 0–5 V. Anything below 0 V reads as 0.
 - Check the channel has at least one note enabled (all-off falls back to chromatic).
 - Check the octave shift hasn't pushed the output against the end of the range.
 
@@ -280,7 +281,7 @@ prevent, so it usually means the input itself is moving. Try a small amount of
 glide, or check the source for noise.
 
 **Gate never fires** — check `SYNC`. In `TRIG` mode nothing happens without a
-trigger; in `NOTE` mode nothing happens until the note actually changes. `GATE`
+trigger. In `NOTE` mode nothing happens until the note actually changes. `GATE`
 mode ignores note changes entirely and only follows the TRIG input.
 
 **Display is blank / module halts at boot** — the display and DAC are both
@@ -289,7 +290,9 @@ blinks the on-board LED if the display itself failed to start.
 
 ## Powering
 
-The module uses only 5V internally. This can be provided directly by a Eurorack supply with a 5V rail, or taken from the 12V line and converted to 5V on-board. The source is selected with an on-board jumper: closing the center pin to **INT REG** takes power from the Eurorack 12V supply, while closing the center pin to **EURO** takes power from the 5V rail (requires a 16-pin cable). It can also be powered from the USB-C jack on the microcontroller board.
+The module uses only 5V internally. This can be provided directly by a Eurorack supply with a 5V rail, or taken from the 12V line and converted to 5V on-board. An on-board jumper selects the source.
+Close the center pin to **INT REG** to take power from the Eurorack 12V supply.
+Close the center pin to **EURO** to take power from the 5V rail (requires a 16-pin cable). It can also be powered from the USB-C jack on the microcontroller board.
 
 **Never connect both the Eurorack power and the USB-C power at the same time**. The module might be damaged or even damage your computer if both are connected. The module is designed to be powered from either source, not both.
 
@@ -326,5 +329,5 @@ Source code is GPL-3.0-or-later — see the
 [LICENSE](https://github.com/VoltageFoundryMod/ForgeSeries/blob/main/LICENSE) in the source repository.
 
 Panel designs, graphics, module names and the Voltage Foundry Modular brand are
-copyright and are not covered by that licence; see
+copyright, and that licence does not cover them. See
 [LICENSE-ASSETS.md](https://github.com/VoltageFoundryMod/ForgeSeries/blob/main/LICENSE-ASSETS.md).

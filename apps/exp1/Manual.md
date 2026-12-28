@@ -5,8 +5,8 @@
 ## Overview
 
 **Forge Expander 1** is a 4 HP companion module for the **Forge** series. It adds
-four output jacks and one CV input jack to a host module, connected by a ribbon
-cable to the expansion header on the back of the host and powered from it.
+four output jacks and one CV input jack to a host module. A ribbon cable connects
+it to the expansion header on the back of the host, which also powers it.
 
 Because it is powered and driven entirely through the ribbon cable, the expander
 doesn't need power of its own.
@@ -15,11 +15,11 @@ doesn't need power of its own.
 
 | Module                                               | What the extra jacks do                                                                                   | Details                                                            |
 | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| [Clock Forge](https://vfmod.com/modules/clockforge/) | Outputs 5-8 become four more full clock/waveform/envelope outputs; CV 3 becomes a third modulation source | [Expander section](https://vfmod.com/modules/clockforge/#expander) |
+| [Clock Forge](https://vfmod.com/modules/clockforge/) | Outputs 5-8 become four more full clock/waveform/envelope outputs. CV 3 becomes a third modulation source | [Expander section](https://vfmod.com/modules/clockforge/#expander) |
 
 Support is per-firmware. A Forge module not listed here either ignores the
-expander or has not been updated for it yet — fitting one to such a module is
-harmless, the jacks simply stay silent.
+expander or has not been updated for it yet. Fitting one to such a module is
+harmless, and the jacks simply stay silent.
 
 ## Front panel
 
@@ -28,11 +28,11 @@ harmless, the jacks simply stay silent.
 | **5**, **6**, **7**, **8** | Output    | 0-5 V      |
 | **CV 3**                   | Input     | -5 to +5 V |
 
-The panel is numbered as a _continuation of the host_: a host with four output
-jacks of its own sees these as outputs 5 to 8, and a host with two CV inputs of
-its own sees the input as CV 3. Where a host counts its jacks differently in its
-own manual, that manual says so — Clock Forge, for example, calls this jack
-**IN 4** in its jack sequence and **CV 3** in its menus.
+The panel numbering is a _continuation of the host_. A host with four output
+jacks of its own sees these as outputs 5 to 8. A host with two CV inputs of its
+own sees the input as CV 3. Where a host counts its jacks differently in its own
+manual, that manual says so. Clock Forge, for example, calls this jack **IN 4**
+in its jack sequence and **CV 3** in its menus.
 
 The output stages are the same as the host's: a second quad 12-bit DAC, its own
 output op-amps, and its own set of calibration trimmers. The input stage is
@@ -43,17 +43,17 @@ identical to the host's other CV inputs.
 1. Power the host module down.
 2. Connect the ribbon cable between the host's expansion header and the header
    on the expander. **Check the marking of the cable stripe on the PCBs**.
-3. Mount the expander in the case. It can sit on either side of the host; the
+3. Mount the expander in the case. It can sit on either side of the host. The
    ribbon is the only connection, so the two do not need to be adjacent.
 4. Power up and enable the expander in the host's settings, if the host asks for
-   it. Some hosts detect it automatically; Clock Forge has a **SETTINGS →
-   EXPANDER** entry that has to be set.
+   it. Some hosts detect it automatically. Clock Forge has a **SETTINGS →
+   EXPANDER** entry that you have to set.
 5. Calibrate the expander outputs using the host module's calibration wizard.
 
 ### Calibrate it
 
 The expander's outputs have their own trimmers and its input has its own stage,
-so they need their own calibration measurements — the host's factory numbers do
+so they need their own calibration measurements. The host's factory numbers do
 not carry over.
 
 Re-run the host module's calibration wizard after fitting one. The wizard probes
@@ -68,7 +68,7 @@ connect automatically. It needs to be placed right after or before the host modu
 to work.
 
 Compatible hosts also offer an **Add Expander 1** entry in their right-click
-menu, which places the expander and switches the host's expander setting on in
+menu. It places the expander and switches the host's expander setting on in
 one step.
 
 ## Troubleshooting
@@ -81,7 +81,7 @@ expander setting off behaves exactly as if no expander were fitted.
 fitted expander is uncalibrated until you do.
 
 **The host does not detect it.** The expander's DAC is found by an address probe
-at boot. Power-cycle the host after connecting the cable; the probe runs once at
+at boot. Power-cycle the host after connecting the cable. The probe runs once at
 startup, not continuously.
 
 ## Specifications
@@ -102,6 +102,6 @@ For support and inquiries, please open an issue on the [GitHub repository](https
 Source code is GPL-3.0-or-later — see the
 [LICENSE](https://github.com/VoltageFoundryMod/ForgeSeries/blob/main/LICENSE) in the source repository.
 
-Panel designs, graphics, module names and the Voltage Foundry Modular brand are
-copyright and are not covered by that licence; see
+Panel designs, graphics, module names and the Voltage Foundry Modular brand are copyright, and
+that licence does not cover them. See
 [LICENSE-ASSETS.md](https://github.com/VoltageFoundryMod/ForgeSeries/blob/main/LICENSE-ASSETS.md).

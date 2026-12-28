@@ -7,7 +7,7 @@
 **Open-source Eurorack modules, forged in code and copper.**
 
 Every module ships as real open hardware, and the firmware-driven ones also as a
-pixel-accurate VCV Rack plugin — the same firmware that runs on the metal runs
+pixel-accurate VCV Rack plugin. The same firmware that runs on the metal runs
 inside Rack, so you can try them before you build.
 
 [Website & manuals](https://vfmod.com) ·
@@ -24,7 +24,7 @@ is linked into a single binary here.
 
 Sources come straight from `../apps/<module>/vcv-plugin/`. Each module also
 keeps its own standalone plugin, which is what you build while working on one
-module; this directory is what gets released.
+module. This directory is what gets released.
 
 ## Modules
 
@@ -91,29 +91,28 @@ Worth knowing before changing anything here:
 
 - **The firmware really runs.** For modules with an
   `vcv-plugin/src/engine/fw_engine.cpp`, that translation unit compiles the
-  actual RP2040 firmware against an Arduino shim from
-  [`../vcvlib`](../vcvlib) (override with `FORGEVCV`). It is the *only* file
-  that sees the shim and that module's hardware `lib/`, and it is wrapped in an
-  anonymous namespace — that internal linkage is what lets six modules'
-  identically-named globals (`micros()`, `Serial`, `display`, `MENU_ITEMS`)
-  coexist in one binary.
+  actual RP2040 firmware against an Arduino shim from [`../vcvlib`](../vcvlib)
+  (override with `FORGEVCV`). It is the *only* file that sees the shim and that
+  module's hardware `lib/`, and an anonymous namespace wraps it. That internal
+  linkage is what lets six modules' identically-named globals (`micros()`,
+  `Serial`, `display`, `MENU_ITEMS`) coexist in one binary.
 
 - **`make isolation` at the root** is the check that catches firmware state
   leaking between Rack instances. A green plugin build does not imply it passes.
 
 ## The website
 
-The company site and module catalog — [vfmod.com](https://vfmod.com) — lives in
-its own repository,
-[`VoltageFoundryMod/VFM-Website`](https://github.com/VoltageFoundryMod/VFM-Website),
-and pulls the manuals and images out of this one at build time, so nothing about
+The company site and module catalog, [vfmod.com](https://vfmod.com), lives in its
+own repository,
+[`VoltageFoundryMod/VFM-Website`](https://github.com/VoltageFoundryMod/VFM-Website).
+It pulls the manuals and images out of this one at build time, so nothing about
 the site is duplicated here.
 
 ## License
 
 Source code is GPL-3.0-or-later — see the [LICENSE](../LICENSE) at the
 repository root. Panel designs, graphics, module names and the Voltage Foundry
-Modular brand are copyright and are not covered by it; see
+Modular brand are copyright, and it does not cover them. See
 [LICENSE-ASSETS.md](../LICENSE-ASSETS.md).
 
 Hardware design files carry their own license in the

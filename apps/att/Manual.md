@@ -9,7 +9,7 @@ Rack module built from the same core.
 
 The module is built with a catalogue of published chaotic systems, each with its own constants and three state variables. Each generator runs one system, and the two can be linked to pull on each other.
 
-The module hosts two attractors at a time and the user can adjust the constants, speed, output axes, level, offset and smoothing for each. The attractors are drawn on the screen in real time, and the user can assign two modulation inputs to control speed, constants, level, offset or coupling.
+The module hosts two attractors at a time and the user can adjust the constants, speed, output axes, level, offset and smoothing for each. The screen draws the attractors in real time. You can assign two modulation inputs to control speed, constants, level, offset or coupling.
 
 <img alt="ChaosForge Module" src="./images/Front.png" width="20%">
 
@@ -52,7 +52,7 @@ Check the module on [ModularGrid](https://modulargrid.net/e/voltage-foundry-modu
 The **encoder** turns to move through the menu, clicks to enter or leave a value,
 and — held for two seconds — returns to the module selector.
 
-Everything is 0–5 V. There is no negative rail on this hardware; OFFSET slides the
+Everything is 0–5 V. There is no negative rail on this hardware. OFFSET slides the
 pair inside that range and LEVEL scales it.
 
 ## The screen
@@ -72,7 +72,7 @@ against each other. That is the view that shows what the module is actually doin
 └───────────┘└───────────┘
 ```
 
-- The **filled dot** is the present; the trail behind it is where the orbit has
+- The **filled dot** is the present. The trail behind it is where the orbit has
   just been. It is sampled on the orbit's own clock, so the figure covers the same
   amount of trajectory at any SPEED.
 - The centre badge shows **C** and the couple percentage while LINK is up, or
@@ -83,13 +83,13 @@ against each other. That is the view that shows what the module is actually doin
 - SETTINGS ▸ VIEW gives a single generator the whole screen.
 
 While you are turning any control that changes the figure, the plot takes over the
-screen with the value in a strip along the bottom, so you can see the effect and
-read the number at the same time. It hands the page back a few seconds after you
-stop.
+screen with the value in a strip along the bottom. You can therefore see the
+effect and read the number at the same time. It hands the page back a few seconds
+after you stop.
 
 ## Menu map
 
-Turning the encoder walks through every row; the page changes when you cross into
+Turning the encoder walks through every row. The page changes when you cross into
 the next group.
 
 | Page         | Rows                                             |
@@ -110,27 +110,28 @@ the next group.
 
 **SYSTEM** — which set of equations this generator runs. Changing it loads that
 system's published constants, because parameter 1 means SIGMA on Lorenz and ALPHA
-on Chua; the old numbers would mean nothing in the new equation.
+on Chua. The old numbers would mean nothing in the new equation.
 
 **SPEED** — 0.01× to 100×, and 1.00× is comparable motion on every system: a
 Lorenz wing takes about four seconds there, a Rössler circuit about six. The
 control is geometric, so a detent is a percentage rather than a fixed amount, and
 turning faster moves further.
 
-1.00× is deliberately a tenth of the rate these systems are usually _shown_ at —
-that rate is a good one to look at and a fast one to modulate with, so the middle
-of the dial sits well below it and the top of the range reaches it and beyond.
+1.00× is deliberately a tenth of the rate these systems are usually _shown_ at.
+That rate is a good one to look at and a fast one to modulate with. The middle of
+the dial therefore sits well below it, and the top of the range reaches it and
+beyond.
 
 **P1 – P4** — that system's own constants, shown with the names the literature
-uses. A system with fewer than four shows the unused rows as `-`; Sprott B and C
+uses. A system with fewer than four shows the unused rows as `-`. Sprott B and C
 have none at all, which is the point of them. Some of these ranges include
 _periodic_ windows where the system stops being chaotic and settles into a
-repeating loop — that is a usable sound (a pair of smooth, oddly-shaped LFOs), not
+repeating loop. That is a usable sound (a pair of smooth, oddly-shaped LFOs), not
 a fault. Thomas's B is the one to explore for it.
 
 If a setting leaves the system with no bounded orbit at all, the generator
 re-seeds itself rather than pinning the jack to a rail. You will hear the pattern
-restart; back the constant off.
+restart. Back the constant off.
 
 ## A OUTPUT / B OUTPUT
 
@@ -139,11 +140,10 @@ restart; back the constant off.
 **A1 / A2** (and B1 / B2 for generator B) — which state variable each
 jack follows: X, Y or Z.
 
-The four jacks are two rows of two, and **each generator owns a column**:
-A1 above A2 down the left, B1 above B2 down the right. Which pair is which is
-therefore readable at a glance, which two identical-looking rows would not be. Every system's three axes have different characters;
-Rössler's Z, for example, is flat with occasional sharp folds while its X and Y
-drift smoothly.
+The four jacks are two rows of two, and **each generator owns a column**. A1 is above A2 down the left, and B1 is above B2 down the
+right. You can therefore see which pair is which at a glance, which two identical-looking rows would not allow. Which pair is which
+is therefore readable at a glance, which two identical-looking rows would not be. Every system's three axes have different
+characters. Rössler's Z, for example, is flat with occasional sharp folds while its X and Y drift smoothly.
 
 Pointing both jacks at the same axis is allowed, and gives two copies of one
 voltage. It is also the quickest way to prove to yourself that the pair really are
@@ -162,7 +162,7 @@ event some of these systems have.
 - **FIXED** scales the jack by a window measured at the system's published
   constants. Predictable and identical every boot.
 - **AUTO** tracks the orbit's own window instead. Use it once you have moved the
-  constants far enough that the figure no longer fills the jack — it widens
+  constants far enough that the figure no longer fills the jack. It widens
   instantly and closes back in slowly, so a rare excursion is never clipped.
 
 ## LINK
@@ -187,7 +187,7 @@ FREEZE reads the level rather than the edge, so it is playable with a gate.
 Releasing resumes where it stopped — the paused time is not banked and replayed.
 
 **RESEED A / B / ALL** — the same gesture from the menu. On a system this
-sensitive, re-seeding is not "the same pattern again": the two generators start a
+sensitive, re-seeding is not "the same pattern again". The two generators start a
 thousandth apart and are somewhere else entirely within seconds. It is a fresh
 draw from the same figure.
 
@@ -230,9 +230,9 @@ thing.
 Ten slots. Slot 0 is loaded automatically at power-on, so save the patch you want
 to boot into there.
 
-**RANDOM** rolls a new pair of systems, constants, speeds, axes and shaping — and
-a modest amount of COUPLE. It deliberately leaves the IN 1 role, the CV matrix, the
-view and RANGE alone: those are how the module is wired into the patch, not how it
+**RANDOM** rolls a new pair of systems, constants, speeds, axes and shaping — and a
+modest amount of COUPLE. It deliberately leaves the IN 1 role, the CV matrix, the
+view and RANGE alone. Those are how the module is wired into the patch, not how it
 sounds. It does not write a slot, so a saved patch is one LOAD away.
 
 The dot in the top-left corner means there are unsaved changes.
@@ -251,14 +251,14 @@ The dot in the top-left corner means there are unsaved changes.
 | **Aizawa**     | A, B, C, D          | A torus with a spiralling skirt. Two further shape constants are held at their published values. |
 | **Dadras**     | A, B, C, D          | A knotted structure with sharp direction changes.                                                |
 | **Sprott B**   | —                   | Minimal chaos, three terms, nothing to turn.                                                     |
-| **Sprott C**   | —                   | The other minimal one; a different route into chaos.                                             |
+| **Sprott C**   | —                   | The other minimal one. A different route into chaos.                                             |
 | **Finance**    | A, B, C             | Boom/bust cycles. Its Y axis leans rather than swings.                                           |
 
 ## In VCV Rack
 
 The Rack module runs the same firmware. The screen, the encoder and every menu
-page behave identically — drag the encoder to scroll, click to select, or hover
-the module and use `[`, `]` and space.
+page behave identically. Drag the encoder to scroll and click to select, or
+hover the module and use `[`, `]` and space.
 
 The right-click menu offers the same parameters as real option lists and sliders,
 which is faster than relaying encoder detents:
@@ -267,29 +267,33 @@ which is faster than relaying encoder detents:
   shows.
 - **Link** — couple, the IN 1 role, re-seed both.
 - **CV modulation** — destination and depth for IN 2 and IN 3.
-- **Generator A / Generator B** — attractor, speed, that system's constants (the
-  list changes with the system), output axes, level, offset, smooth, auto range
-  and a per-generator re-seed.
+- **Generator A / Generator B** — for each generator:
+  - attractor, speed and that system's constants (the list changes with the
+    system)
+  - output axes, level, offset, smooth and auto range
+  - a per-generator re-seed
 
-**Initialize** restores the factory patch; **Randomize** rolls the same kind of
+**Initialize** restores the factory patch. **Randomize** rolls the same kind of
 patch the panel's RANDOM does. Patch save/load carries the whole module state,
 including your preset slots.
 
 ## Hardware Calibration
 
-The module ships with sensible default values, but for best precision — especially when using quantization or 1V/oct pitch CV — you should run the hardware calibration wizard once after building or assembling the module.
+The module ships with sensible default values. For best precision, especially when using quantization or 1V/oct pitch CV, run the hardware calibration wizard once after building or assembling the module.
 
 Calibration covers two things:
 
 **Output trim**: the output op-amp gain is set with on-board trimmers so every output jack delivers exactly 5.00 V at full scale. This is purely a hardware adjustment — there is no software output scaling.
-**CV input calibration**: each CV input is measured at two known reference voltages (1 V and 3 V) to build a per-channel linear correction (`mv = scale × reading + offset`) that compensates for resistor tolerances and ADC offset. This is done with external references and is independent of the module's own outputs, so any output-trim error does not propagate into the input calibration.
+**CV input calibration**: the wizard measures each CV input at two known reference voltages (1 V and 3 V). From these it builds a per-channel linear correction (`mv = scale × reading + offset`) that
+compensates for resistor tolerances and ADC offset. This is done with external references and is independent of the module's own outputs, so any output-trim error does not propagate into the input
+calibration.
 
 Calibration data is stored in a dedicated area of non-volatile memory **separate from presets**, so it survives firmware updates and preset load/save operations.
 
 ### What you need
 
 - A multimeter capable of measuring DC voltage to at least two decimal places (for the output trim).
-- A stable, known **1 V** and **3 V** source for the CV inputs — for example a precision voltage reference, a bench power supply, or a calibrated sequencer/quantizer output — and a patch cable to connect it.
+- A stable, known **1 V** and **3 V** source for the CV inputs, and a patch cable to connect it. Examples are a precision voltage reference, a bench power supply, or a calibrated sequencer/quantizer output.
 
 ### Running calibration
 
@@ -297,12 +301,12 @@ The wizard has 5 steps: one output trim followed by four CV input captures (1 V 
 
 1. Power on the module **from your Eurorack supply** while **holding the encoder button** pressed, which opens the module selector. Release the button, scroll to **CALIBRATE** at the bottom of the list and click. (From a running module you can get to the same screen with **SETTINGS → BOOT MENU**, or by holding the encoder for two seconds.) Click the encoder at the welcome screen to start.
 
-   Calibration belongs to the board, not to any one module: one run covers every module in the firmware, and the wizard reboots back to the selector when it is done.
+   Calibration belongs to the board, not to any one module. One run covers every module in the firmware, and the wizard reboots back to the selector when it is done.
 
    > ⚠️ Calibrate on Eurorack power, **not** the MCU's USB port — USB cannot drive the outputs to full scale, so the trim would be wrong. **Never connect Eurorack power and USB at the same time, as this could damage the module.**
 
-2. **Step 1 — Output trim** (`1/5  OUTPUT TRIM`):
-   All four outputs are driven to full scale. Using a multimeter set to DC voltage, probe each output jack in turn and adjust its corresponding trimmer potentiometer on the PCB until the reading is exactly **5.00 V**. When all four outputs read 5.00 V, press the encoder to continue.
+2. **Step 1 — Output trim** (`1/5  OUTPUT TRIM`): All four outputs are driven to full scale. Set a multimeter to DC voltage and probe each output jack in turn. Adjust its corresponding trimmer
+   potentiometer on the PCB until the reading is exactly **5.00 V**. When all four outputs read 5.00 V, press the encoder to continue.
 
 3. **Steps 2–5 — CV input capture** (`2/5` … `5/5`):
    The display asks for a specific reference voltage on a specific input, in turn:
@@ -311,7 +315,7 @@ The wizard has 5 steps: one output trim followed by four CV input captures (1 V 
    - `4/5  CV2 INPUT 1V` — apply **1 V** to CV input 2
    - `5/5  CV2 INPUT 3V` — apply **3 V** to CV input 2
 
-   For each step, apply the requested voltage to the named input. The screen shows a live voltage reading so you can confirm the signal is stable; when it is steady, press the encoder to capture (256 ADC samples are averaged). Repeat for all four steps.
+   For each step, apply the requested voltage to the named input. The screen shows a live voltage reading so you can confirm the signal is stable. When it is steady, press the encoder to capture (the wizard averages 256 ADC samples). Repeat for all four steps.
 
 4. **Review and save**:
    The display shows the derived per-channel scale and offset for a sanity check. Press the encoder to **save and reboot**. The module restarts with calibration applied.
@@ -334,7 +338,12 @@ The wizard has 5 steps: one output trim followed by four CV input captures (1 V 
 
 ## Powering
 
-The module uses only 5V internally. This can be provided directly by a Eurorack supply with a 5V rail, or taken from the 12V line and converted to 5V on-board. The source is selected with an on-board jumper: closing the center pin to **INT REG** takes power from the Eurorack 12V supply, while closing the center pin to **EURO** takes power from the 5V rail (requires a 16-pin cable). It can also be powered from the USB-C jack on the microcontroller board.
+The module uses only 5V internally. This can be provided directly by a Eurorack supply with a 5V rail, or taken from the 12V line and converted to 5V on-board. An on-board jumper selects the source:
+
+- Close the center pin to **INT REG** to take power from the Eurorack 12V supply.
+- Close the center pin to **EURO** to take power from the 5V rail (requires a 16-pin cable).
+
+It can also be powered from the USB-C jack on the microcontroller board.
 
 **Never connect both the Eurorack power and the USB-C power at the same time**. The module might be damaged or even damage your computer if both are connected. The module is designed to be powered from either source, not both.
 
@@ -361,8 +370,8 @@ Thanks for the inspiration!
 Source code is GPL-3.0-or-later — see the
 [LICENSE](https://github.com/VoltageFoundryMod/ForgeSeries/blob/main/LICENSE) in the source repository.
 
-Panel designs, graphics, module names and the Voltage Foundry Modular brand are
-copyright and are not covered by that licence; see
+Panel designs, graphics, module names and the Voltage Foundry Modular brand are copyright, and
+that licence does not cover them. See
 [LICENSE-ASSETS.md](https://github.com/VoltageFoundryMod/ForgeSeries/blob/main/LICENSE-ASSETS.md).
 
 ---

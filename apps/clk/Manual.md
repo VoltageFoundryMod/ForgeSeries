@@ -4,11 +4,18 @@
 
 ## Overview
 
-ClockForge provides clock signals and waveforms for synchronizing and modulating other modules in your Eurorack system. It features a global BPM control, multiple clock outputs, adjustable clock multiplication and division per output, tap tempo functionality, sync to external clock sources, Euclidean rhythm generation, CV Input modulation matrix and custom swing patterns per output.
+ClockForge provides clock signals and waveforms for synchronizing and modulating other modules in your Eurorack system. Its features are:
+
+- a global BPM control and tap tempo
+- multiple clock outputs, with adjustable clock multiplication and division per output
+- sync to external clock sources
+- Euclidean rhythm generation
+- a CV Input modulation matrix
+- custom swing patterns per output
 
 Part of the **Forge** series of modules which share a single hardware platform. The new ClockForge 2 is an updated version with a more powerful microcontroller and 4 outputs that can generate clocks, waveforms and envelopes.
 
-Most parts of this manual applies to both Hardware and VCV Rack plugin with exceptions to hardware specific features like calibration, powering and firmware update. The VCV Rack plugin is a full software emulation of the hardware module and can be used to test the module without having the physical hardware.
+Most parts of this manual applies to both Hardware and VCV Rack plugin with exceptions to hardware specific features like calibration, powering and firmware update. The VCV Rack plugin is a full software emulation of the hardware module. You can use it to test the module without having the physical hardware.
 
 The hardware schematics and design files are completely open-source and available in the [GitHub repository](https://github.com/VoltageFoundryMod/ForgeSeries-Hardware).
 
@@ -38,13 +45,13 @@ Check the module on [ModularGrid](https://modulargrid.net/e/voltage-foundry-modu
 - **Expandable**: An optional [expander](#expander) adds four more outputs and a
   third CV input, with the same per-output settings as the built-in four.
 
-The module has a user-friendly interface with an encoder for navigation and parameter adjustment, and a clear display showing the current settings and status of each output. The main screen shows the BPM and the status of each output, while navigating into each output's settings allows for detailed configuration of that specific output. There are no submenus as all parameters are accessible by scrolling horizontally on the same menu screen.
+The module has an encoder for navigation and parameter adjustment. Its display shows the current settings and status of each output. The main screen shows the BPM and the status of each output. Navigate into an output's settings to configure that specific output in detail. There are no submenus as all parameters are accessible by scrolling horizontally on the same menu screen.
 
 The right side of the screen shows a navigation line to indicate the current position of the cursor in the menu. The navigation is not shown in the main (BPM) screen.
 
 Whenever a parameter is changed, a small circle will be shown in the top-left corner of the screen. This indicates that the current settings were modified and not saved. The module always loads the preset saved in slot 0 on boot.
 
-The current hardware design supports input signals from 0 to 5V, and the outputs are also 0-5V. The VCV Rack plugin module can be set to accept CV signals in the range of 0 to 5V like the hardware, -5 to +5V or 0 to 10V for more flexibility. The hardware might support other input/output ranges in the future but for now, voltages higher than 5V will be clipped and voltages lower than 0V will be ignored.
+The current hardware design supports input signals from 0 to 5V, and the outputs are also 0-5V. You can set the VCV Rack plugin module to accept CV signals in the range of 0 to 5V like the hardware, -5 to +5V or 0 to 10V for more flexibility. The hardware might support other input/output ranges in the future. For now, it clips voltages higher than 5V and ignores voltages lower than 0V.
 
 ---
 
@@ -156,7 +163,7 @@ With the **PLAY** or **STOP** word underlined, press the encoder button to stop 
 
 ![clock dividers](images/display/ClockDividers.png)
 
-Outputs can be configured to multiply or divide the master clock. The default value is 1x which means the output will be in sync with the master clock. The outputs can be multiplied up to 64x or divided down to /128 with some triplets and dotted notes in between in the "1.5" and "3" division and multiplier values.
+Outputs can be configured to multiply or divide the master clock. The default value is 1x which means the output will be in sync with the master clock. You can multiply the outputs up to 64x or divide them down to /128. The "1.5" and "3" division and multiplier values give some triplets and dotted notes in between.
 
 1. Navigate to the selected output.
 2. Click the encoder to enter edit mode.
@@ -235,7 +242,7 @@ This is the percentage of probability that a pulse will be generated on the outp
 
 ![euclidean](images/display/Euclidean.png)
 
-Euclidean rhythms are generated by an algorithm that takes a number of steps, a number of triggers (HITS — the active steps) and a rotation (ROT) of the pattern, then spaces the hits as equidistant from each other as possible. See <https://en.wikipedia.org/wiki/Euclidean_rhythm> for more info.
+An algorithm generates Euclidean rhythms. It takes a number of steps, a number of triggers (HITS — the active steps) and a rotation (ROT) of the pattern. It then spaces the hits as equidistant from each other as possible. See <https://en.wikipedia.org/wiki/Euclidean_rhythm> for more info.
 
 Additional empty steps can be added to the end of the pattern using the pad (PAD) parameter. This is useful for creating more complex rhythms.
 
@@ -267,9 +274,9 @@ The outputs can have a swing pattern applied to them. The swing amount is in 1/9
 ![phase](images/display/Phase.png)
 
 Outputs can have their phase adjusted in percentage in relation to the master pulse. This allows for phase shifting the output in relation to the master clock. The default value is 0% which means the output is in phase with the master clock.
-An adjustment of 50% will shift the output by half a pulse width, which means this output will hit on the upbeats of the master clock (or of an output with a 0% phase shift).
+An adjustment of 50% will shift the output by half a pulse width. This output will then hit on the upbeats of the master clock (or of an output with a 0% phase shift).
 
-Just be careful with phase wraps as shifting an output phase by more than 50% with a duty-cycle bigger than 50% can lead to unexpected triggers.
+Be careful with phase wraps. Shifting an output phase by more than 50% with a duty-cycle bigger than 50% can lead to unexpected triggers.
 
 ### Duty Cycle (pulse width)
 
@@ -277,7 +284,11 @@ Just be careful with phase wraps as shifting an output phase by more than 50% wi
 
 Duty cycle or width is the percentage of the pulse that remains high or low. The default value is 50% which means the pulse high cycle has the same length as the low cycle. The duty cycle can be set from 1 to 99% where 1% will generate a very short pulse and 99% a very long high pulse.
 
-The non-square waveforms can also have their shape modified by the duty cycle parameter. For example, a 50% duty cycle (default) in the triangle wave output will generate a perfect triangle wave, setting the duty cycle to 1% will generate a sawtooth wave and setting it to 99% will generate an inverted sawtooth wave. The duty cycle also affects the envelopes by shortening or lengthening the decay time during the pulse.
+The non-square waveforms can also have their shape modified by the duty cycle parameter. For example, in the triangle wave output:
+
+- A 50% duty cycle (default) will generate a perfect triangle wave.
+- 1% will generate a sawtooth wave.
+- 99% will generate an inverted sawtooth wave. The duty cycle also affects the envelopes by shortening or lengthening the decay time during the pulse.
 
 1. Select the duty cycle parameter for the desired output. Click the encoder to enter edit mode.
 2. Use the encoder to select the desired duty cycle value from 1 to 99%.
@@ -296,7 +307,7 @@ To set an envelope generation, follow these steps:
 1. Go to the waveform selection and choose between "AD Env", "AR Env" or "ADSR Env".
 2. Go to CV Input target configuration, select which CV input will receive the gate/trigger and assign it to the Output X Env parameter.
 
-Tip: You can have up to 2 envelopes running at the same time, as there are only 2 CV inputs that can be assigned as triggers. Each output can have its own parameters like envelope type, levels, offsets, curves and retriggering settings.
+Tip: You can have up to 2 envelopes running at the same time, as you can only assign 2 CV inputs as triggers. Each output can have its own parameters like envelope type, levels, offsets, curves and retriggering settings.
 
 Adjust the envelope parameters like Attack, Decay and Release times, Sustain level, curve percentage and retriggering to your needs.
 
@@ -304,7 +315,7 @@ Adjust the envelope parameters like Attack, Decay and Release times, Sustain lev
 
 ![cv input targets](images/display/CVTargets.png)
 
-Many parameters can be modulated by the CV inputs. The CV inputs are 0-5V and can be used on the modulation matrix to control the parameters below (X is the output number, 1-4, or 1-8 with an [expander](#expander) fitted):
+Many parameters can be modulated by the CV inputs. The CV inputs are 0-5V. You can use them on the modulation matrix to control the parameters below (X is the output number, 1-4, or 1-8 with an [expander](#expander) fitted):
 
 - **Start/Stop**: Start or stop all outputs with a gate/CV signal (high = play, low = stop).
 - **Reset**: Reset the clock on a rising edge.
@@ -319,7 +330,7 @@ Many parameters can be modulated by the CV inputs. The CV inputs are 0-5V and ca
 - **Output X Duty Cycle**: Modulate the duty cycle of the output X.
 - **Output X Envelope**: Trigger the envelope generation for the output X by sending a gate/trigger signal to the assigned CV input.
 
-> To route a CV input straight to an output (e.g. to quantize an external CV), no target assignment is needed — set that output's waveform to "CV 1", "CV 2" or "CV 3" instead (see [Quantization](#quantization)).
+> To route a CV input straight to an output (e.g. to quantize an external CV), no target assignment is needed. Set that output's waveform to "CV 1", "CV 2" or "CV 3" instead (see [Quantization](#quantization)).
 
 Each input can be assigned to one of the parameters above, and each has its own
 attenuation and offset. These live on two pages: **CV INPUT TARGETS** for the
@@ -346,7 +357,7 @@ The **Cross Ops** menu page has one row per output with two columns:
 - **OP**: the operation to apply (set to anything other than "None" to activate).
 - **SRC**: the source signal — another output (`Out 1`–`Out 4`) or a CV input (`IN 1`, `IN 2`).
 
-When a source is another output, its value is taken **before** that output's own cross operation is applied, so two outputs can cross-modulate each other without feedback and the result is independent of output order. Cross operations are applied **before** quantization, so you can, for example, mix two pitches and then quantize the result.
+When a source is another output, the module takes its value **before** that output's own cross operation. Two outputs can therefore cross-modulate each other without feedback, and the result is independent of output order. Cross operations are applied **before** quantization, so you can, for example, mix two pitches and then quantize the result.
 
 1. Navigate to the Cross Ops page and the desired output row.
 2. Click the encoder to edit the **OP** column and select an operation.
@@ -364,7 +375,7 @@ The available operations are:
 - **MAX**: The higher of the two values.
 - **HOLD**: While the source is high, the output value is frozen at its last value.
 - **S&H**: A rising edge on the source samples the current output value and holds it until the next rising edge.
-- **MASK**: When the source is zero, the output is forced to zero; otherwise it passes through.
+- **MASK**: When the source is zero, the output is forced to zero. Otherwise it passes through.
 - **NOT**: When the source is high, the output is forced to zero (inverse of MASK).
 - **OR** / **XOR** / **AND**: Boolean logic of the two values, outputting either zero or full scale (like CMOS logic gates).
 - **BitOR** / **BitXOR** / **BitAND**: Bitwise logic across all bits of the two values, for more complex stepped results.
@@ -376,18 +387,18 @@ Logic operations treat a value above half scale as "high". The HOLD, MASK, NOT, 
 
 ![loops](images/display/Loops.png)
 
-Loops turn free-running or random patterns into repeating, musically structured phrases by periodically rewinding an output. A loop length is specified in **beats** (quarter notes, not steps), and at each loop boundary the output's pattern generators — random values, probability decisions and the Euclidean step position — are rewound to their start, so the pattern repeats identically.
+Loops turn free-running or random patterns into repeating, musically structured phrases by periodically rewinding an output. You specify a loop length in **beats** (quarter notes, not steps). At each loop boundary, the output's pattern generators rewind to their start, so the pattern repeats identically. The generators are random values, probability decisions and the Euclidean step position.
 
-This is especially useful for random waveforms (Noise, Smooth Noise, S&H) and probability or Euclidean patterns: with a loop set, an otherwise endless random sequence becomes a locked, repeating groove aligned to the bar.
+This is especially useful for random waveforms (Noise, Smooth Noise, S&H) and probability or Euclidean patterns. With a loop set, an otherwise endless random sequence becomes a locked, repeating groove aligned to the bar.
 
 When a loop is active, the **Nap/Wake** parameters add a higher-level on/off arrangement counted in whole loops:
 
-- **Loop Beats**: Loop length in beats. `Off` disables loops; otherwise 1–64 beats.
+- **Loop Beats**: Loop length in beats. `Off` disables loops. Otherwise 1–64 beats.
 - **Wake**: Number of complete loops to play (output active) before napping.
 - **Nap**: Number of complete loops to mute the output. `Off` (0) means the output never naps and just repeats.
 - **Shift**: Offsets the start of the nap/wake cycle by a number of complete loops, so different outputs can stagger their drop-outs against each other.
 
-For example, with Loop Beats = 4, Wake = 2 and Nap = 1, the output plays the same 8-beat phrase (two 4-beat loops), then goes silent for 4 beats, then repeats. While napping the output is muted (0 V) but its timing keeps running, so it resumes in phase.
+For example, set Loop Beats = 4, Wake = 2 and Nap = 1. The output plays the same 8-beat phrase (two 4-beat loops), then goes silent for 4 beats, then repeats. While napping the output is muted (0 V) but its timing keeps running, so it resumes in phase.
 
 1. Navigate to the **Loops** menu page.
 2. Select the **OUTPUT** item and click the encoder to choose the output to edit. Click again to exit the output selection.
@@ -401,15 +412,19 @@ For example, with Loop Beats = 4, Wake = 2 and Nap = 1, the output plays the sam
 
 The module supports quantization of the output to a specific scale and root note. The quantization can be applied to the output waveform or to the CV input.
 
-The Quantize Settings menu allows you to enable/disable quantization for the selected output, choose the root note, scale to be used and octave transpose with 3 octave levels higher or lower.
+In the Quantize Settings menu, you can:
+
+- enable/disable quantization for the selected output
+- choose the root note and the scale to be used
+- transpose by octave, up to 3 octave levels higher or lower
 
 To use quantization on the generated output, first select the output waveform type (sine, S&H, etc) and then enable the quantization on Quantize menu. Select the root note and scale to be used. The quantization will be applied to the output waveform.
 
 It's also possible to quantize an input CV signal to a specific scale and root note. This is useful for using CV values generated by external modules (e.g. a sequencer or random source) to drive pitch. To do this, select the **"CV 1"** or **"CV 2"** waveform type for the output — this mirrors the corresponding CV input jack to that output. Then enable quantization in the Quantize menu and pick the root note and scale.
 
-Eg. to quantize CV input 1 on output 3: set output 3's waveform to "CV 1", then enable Quantize on output 3 and choose the scale/root note. The CV input is copied to the output and snapped to the selected scale — no CV Input Target assignment is needed.
+For example, to quantize CV input 1 on output 3, set output 3's waveform to "CV 1". Then enable Quantize on output 3 and choose the scale/root note. The CV input is copied to the output and snapped to the selected scale — no CV Input Target assignment is needed.
 
-With quantization disabled, the "CV 1"/"CV 2" waveform simply passes the CV input through to the output (a buffered copy), which can be used as a CV mult/buffer.
+With quantization disabled, the "CV 1"/"CV 2" waveform simply passes the CV input through to the output (a buffered copy). You can use this as a CV mult/buffer.
 
 ### Misc Settings
 
@@ -424,7 +439,7 @@ In addition to setting the BPM manually, the module can be set to the desired BP
 
 #### Main screen timeout
 
-The module can be set to return to the main screen (the one showing the BPM and the output boxes) after a certain amount of seconds of inactivity when not editing a parameter. When a parameter is being changed (selected), the timeout doesn't apply. This can be configured in the "Screen Timeout" menu where the options are Off, 2s, 5s, 10s and 20s.
+You can set the module to return to the main screen (the one showing the BPM and the output boxes). It does so after a certain amount of seconds of inactivity when not editing a parameter. When a parameter is being changed (selected), the timeout doesn't apply. This can be configured in the "Screen Timeout" menu where the options are Off, 2s, 5s, 10s and 20s.
 
 #### Boot menu
 
@@ -450,14 +465,14 @@ The "LOAD DEFAULTS" option will load the default configuration to current parame
 2. The module will automatically adjust the BPM to match the external clock. A small "E" will be displayed on the screen next to BPM when the external clock is detected.
 3. When the external clock is disconnected, the module will revert to the last used internal BPM.
 
-If the external clock is faster than needed (for example running at higher PPQN), it's possible to apply an external clock divider (from no division to 48PPQN) to the input signal in the Clock Divider section.
+The external clock may be faster than needed (for example running at higher PPQN). In that case, apply an external clock divider (from no division to 48PPQN) to the input signal in the Clock Divider section.
 
 The module works with external clocks from 30 to 300 BPM. Due to timer resolution, using very slow external clocks with high multipliers may lead to jitter on the outputs.
 
 ## Expander
 
 [Forge Expander 1](https://vfmod.com/modules/forgeexp1/) is a 4 HP companion
-module that adds four more outputs (**OUT 5** to **OUT 8**) and one more CV input
+module. It adds four more outputs (**OUT 5** to **OUT 8**) and one more CV input
 (**IN 4**).
 
 It is a generic Forge series expander, shared across modules — its own manual
@@ -469,23 +484,28 @@ what ClockForge does with it.
 Go to **SETTINGS → EXPANDER** and select **Exp 1**. The setting is stored with the
 preset, so a saved patch remembers whether it expects an expander.
 
-Left on **None**, the extra menu pages are not shown at all and outputs 5-8 stay
-silent — which is also what happens if the ribbon comes loose.
+Left on **None**, the module does not show the extra menu pages at all and
+outputs 5-8 stay silent. This is also what happens if the ribbon comes loose.
 
 ### What it adds
 
-Outputs 5-8 are not a reduced set: they are the same as outputs 1-4 in every
-respect, with the same clock dividers, waveforms, levels, envelopes, Euclidean
-patterns, swing, probability, loops, quantization and cross-operations.
+Outputs 5-8 are not a reduced set. They are the same as outputs 1-4 in every
+respect, with the same:
+
+- clock dividers, waveforms, levels and envelopes
+- Euclidean patterns, swing, probability and loops
+- quantization and cross-operations
 
 - Eight new menu pages appear after **CROSS OPS**, mirroring the pages for
-  outputs 1-4: dividers, waveform, level/offset, state and invert, probability,
-  swing, phase/duty, and cross-operations — each covering outputs 5 to 8.
+  outputs 1-4. They are dividers, waveform, level/offset, state and invert,
+  probability, swing, phase/duty, and cross-operations. Each covers outputs 5
+  to 8.
 - The pages that work one output at a time (**Euclidean**, **Loops**,
   **Envelopes**, **Quantize**) simply extend their **OUTPUT** selector to 1-8.
-- **IN 4** becomes a third CV input, listed as **CV 3**. It can be assigned a
-  modulation target like CV 1 and CV 2, used as a cross-operation source, and
-  mirrored straight to an output with the **CV 3** waveform.
+- **IN 4** becomes a third CV input, listed as **CV 3**. You can assign it a
+  modulation target like CV 1 and CV 2, or use it as a cross-operation
+  source. You can also mirror it straight to an output with the **CV 3**
+  waveform.
 
 ### After fitting one
 
@@ -497,20 +517,20 @@ steps to eight.
 ### In VCV Rack
 
 The expander is a separate module in the browser. Place it on either side of
-ClockForge and they connect automatically; the right-click menu's **Add
+ClockForge and they connect automatically. The right-click menu's **Add
 Expander 1** adds it and switches the setting on in one go.
 
 ### Notes
 
 - The main screen still shows four output indicators, for the module's own jacks.
 - Outputs 5-8 are updated one I2C frame after outputs 1-4, a fixed offset of
-  roughly 200 microseconds. Both banks are calculated in the same pass, so this
-  is a constant delay rather than jitter, and it is far below anything audible at
-  the rates these outputs run.
+  roughly 200 microseconds. The module calculates both banks in the same pass, so
+  this is a constant delay rather than jitter. It is far below anything audible
+  at the rates these outputs run.
 
 ## VCV Rack Plugin
 
-The VCV Rack plugin is a full software emulation of the hardware module and can be used to test the module without having the physical hardware. The plugin saves and loads the configuration in the same way as the hardware module internally without the use of VCV Rack presets.
+The VCV Rack plugin is a full software emulation of the hardware module. You can use it to test the module without having the physical hardware. The plugin saves and loads the configuration in the same way as the hardware module internally without the use of VCV Rack presets.
 
 Some features of the VCV Rack module are exclusive to the plugin and not available on the hardware module. These include:
 
@@ -519,37 +539,38 @@ Some features of the VCV Rack module are exclusive to the plugin and not availab
 
 ## Hardware Calibration
 
-The module ships with sensible default values, but for best precision — especially when using quantization or 1V/oct pitch CV — you should run the hardware calibration wizard once after building or assembling the module.
+The module ships with sensible default values. For best precision, especially when using quantization or 1V/oct pitch CV, run the hardware calibration wizard once after building or assembling the module.
 
 Calibration covers two things:
 
-**Output trim**: the output op-amp gain is set with on-board trimmers so every output jack delivers exactly 5.00 V at full scale. This is purely a hardware adjustment — there is no software output scaling.
-**CV input calibration**: each CV input is measured at two known reference voltages (1 V and 3 V) to build a per-channel linear correction (`mv = scale × reading + offset`) that compensates for resistor tolerances and ADC offset. This is done with external references and is independent of the module's own outputs, so any output-trim error does not propagate into the input calibration.
+**Output trim**: the output op-amp gain is set with on-board trimmers so every output jack delivers exactly 5.00 V at full scale. This is purely a hardware adjustment — there is no software output scaling. **CV input calibration**: the wizard measures each CV input at
+two known reference voltages (1 V and 3 V). From these it builds a per-channel linear correction (`mv = scale × reading + offset`) that compensates for resistor tolerances and ADC offset. This is done with external references and is independent of the module's own
+outputs, so any output-trim error does not propagate into the input calibration.
 
 Calibration data is stored in a dedicated area of non-volatile memory **separate from presets**, so it survives firmware updates and preset load/save operations.
 
 ### What you need
 
 - A multimeter capable of measuring DC voltage to at least two decimal places (for the output trim).
-- A stable, known **1 V** and **3 V** source for the CV inputs — for example a precision voltage reference, a bench power supply, or a calibrated sequencer/quantizer output — and a patch cable to connect it.
+- A stable, known **1 V** and **3 V** source for the CV inputs, and a patch cable to connect it. Examples are a precision voltage reference, a bench power supply, or a calibrated sequencer/quantizer output.
 
 ### Running calibration
 
-The wizard has 6 steps: an output trim, an output offset measurement, then four
-CV input captures (1 V and 3 V on each of the two inputs).
+The wizard has 6 steps. They are an output trim, an output offset measurement,
+then four CV input captures (1 V and 3 V on each of the two inputs).
 
-With an [expander](#expander) fitted it becomes 8 steps — the extra two are the
-1 V and 3 V captures for **IN 4** — and the trim and offset steps cover all eight
-output jacks. The wizard detects the expander itself; there is nothing to select.
+With an [expander](#expander) fitted it becomes 8 steps. The extra two are the 1
+V and 3 V captures for **IN 4**. The trim and offset steps then cover all eight
+output jacks. The wizard detects the expander itself. There is nothing to select.
 
 1. Power on the module **from your Eurorack supply** while **holding the encoder button** pressed, which opens the module selector. Release the button, scroll to **CALIBRATE** at the bottom of the list and click. (From a running module you can get to the same screen with **SETTINGS → BOOT MENU**, or by holding the encoder for two seconds.) Click the encoder at the welcome screen to start.
 
-   Calibration belongs to the board, not to any one module: one run covers every module in the firmware, and the wizard reboots back to the selector when it is done.
+   Calibration belongs to the board, not to any one module. One run covers every module in the firmware, and the wizard reboots back to the selector when it is done.
 
    > ⚠️ Calibrate on Eurorack power, **not** the MCU's USB port — USB cannot drive the outputs to full scale, so the trim would be wrong. **Never connect Eurorack power and USB at the same time, as this could damage the module.**
 
-2. **Step 1 — Output trim** (`1/6  OUTPUT TRIM`):
-   Every output is driven to full scale. Using a multimeter set to DC voltage, probe each output jack in turn and adjust its corresponding trimmer potentiometer on the PCB until the reading is exactly **5.00 V**. When they all read 5.00 V, press the encoder to continue.
+2. **Step 1 — Output trim** (`1/6  OUTPUT TRIM`): Every output is driven to full scale. Set a multimeter to DC voltage and probe each output jack in turn. Adjust its corresponding trimmer potentiometer on the PCB until the reading is exactly **5.00 V**. When they all
+   read 5.00 V, press the encoder to continue.
 
 3. **Step 2 — Output offset** (`2/6  OUT 1 OFFSET` … ):
    Each output is driven to the code that should give exactly 1.000 V. Measure the
@@ -567,7 +588,7 @@ output jacks. The wizard detects the expander itself; there is nothing to select
    With an expander fitted every step number reads `/8` rather than `/6`, and two
    more follow — `7/8  CV3 INPUT 1V` and `8/8  CV3 INPUT 3V` — for **IN 4**.
 
-   For each step, apply the requested voltage to the named input. The screen shows a live voltage reading so you can confirm the signal is stable; when it is steady, press the encoder to capture (256 ADC samples are averaged).
+   For each step, apply the requested voltage to the named input. The screen shows a live voltage reading so you can confirm the signal is stable. When it is steady, press the encoder to capture (the wizard averages 256 ADC samples).
 
 5. **Review and save**:
    The display shows the derived per-channel scale and offset for a sanity check. Press the encoder to **save and reboot**. The module restarts with calibration applied.
@@ -590,7 +611,12 @@ output jacks. The wizard detects the expander itself; there is nothing to select
 
 ## Powering
 
-The module uses only 5V internally. This can be provided directly by a Eurorack supply with a 5V rail, or taken from the 12V line and converted to 5V on-board. The source is selected with an on-board jumper: closing the center pin to **INT REG** takes power from the Eurorack 12V supply, while closing the center pin to **EURO** takes power from the 5V rail (requires a 16-pin cable). It can also be powered from the USB-C jack on the microcontroller board.
+The module uses only 5V internally. This can be provided directly by a Eurorack supply with a 5V rail, or taken from the 12V line and converted to 5V on-board. An on-board jumper selects the source:
+
+- Close the center pin to **INT REG** to take power from the Eurorack 12V supply.
+- Close the center pin to **EURO** to take power from the 5V rail (requires a 16-pin cable).
+
+It can also be powered from the USB-C jack on the microcontroller board.
 
 **Never connect both the Eurorack power and the USB-C power at the same time**. The module might be damaged or even damage your computer if both are connected. The module is designed to be powered from either source, not both.
 
@@ -617,8 +643,8 @@ Thanks for the inspiration!
 Source code is GPL-3.0-or-later — see the
 [LICENSE](https://github.com/VoltageFoundryMod/ForgeSeries/blob/main/LICENSE) in the source repository.
 
-Panel designs, graphics, module names and the Voltage Foundry Modular brand are
-copyright and are not covered by that licence; see
+Panel designs, graphics, module names and the Voltage Foundry Modular brand are copyright, and
+that licence does not cover them. See
 [LICENSE-ASSETS.md](https://github.com/VoltageFoundryMod/ForgeSeries/blob/main/LICENSE-ASSETS.md).
 
 ---

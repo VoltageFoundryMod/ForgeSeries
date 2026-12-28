@@ -25,7 +25,7 @@ Check it out on [ModularGrid](https://modulargrid.net/e/voltage-foundry-modular-
 - **Persistent settings** — the selected mode and all parameters are saved automatically and restored at power-up.
 - **Signal pass-through** — both inputs are buffered and copied to the outputs so the scope can sit in the middle of a patch.
 
-The current hardware design supports input signals from 0 to 5V, and the outputs are also 0-5V. The module is intended for visualization and not for high precision measurements. The VCV Rack plugin module can be set to accept CV signals in the range of 0 to 5V like the hardware, -5 to +5V or 0 to 10V for more flexibility. The hardware might support other input/output ranges in the future but for now, voltages higher than 5V will be clipped and voltages lower than 0V will be ignored.
+The current hardware design supports input signals from 0 to 5V, and the outputs are also 0-5V. The module is intended for visualization and not for high precision measurements. You can set the VCV Rack plugin module to accept CV signals in the range of 0 to 5V like the hardware, -5 to +5V or 0 to 10V for more flexibility. The hardware might support other input/output ranges in the future. For now, it clips voltages higher than 5V and ignores voltages lower than 0V.
 
 ## Usage
 
@@ -46,7 +46,7 @@ Source code is GPL-3.0-or-later — see the [LICENSE](../../LICENSE) at the
 repository root.
 
 Panel designs, graphics, module names and the Voltage Foundry Modular brand are
-copyright and are not covered by that licence; see
+copyright, and that licence does not cover them. See
 [LICENSE-ASSETS.md](../../LICENSE-ASSETS.md).
 
 ---

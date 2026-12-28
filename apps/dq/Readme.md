@@ -5,8 +5,8 @@
 ## Introduction
 
 NoteForge quantizes analog control voltages into musical notes. It has two fully
-independent quantizers: each takes a pitch CV, snaps it to a scale you can edit
-note by note, and emits a quantized CV plus a gate or envelope.
+independent quantizers. Each takes a pitch CV and snaps it to a scale you can
+edit note by note. It then emits a quantized CV plus a gate or envelope.
 
 Part of the **Forge** series of modules, which share a single hardware platform
 based on the Seeed XIAO RP2040. The hardware schematics and design files are
@@ -52,5 +52,5 @@ Source code is GPL-3.0-or-later — see the [LICENSE](../../LICENSE) at the
 repository root.
 
 Panel designs, graphics, module names and the Voltage Foundry Modular brand are
-copyright and are not covered by that licence; see
+copyright, and that licence does not cover them. See
 [LICENSE-ASSETS.md](../../LICENSE-ASSETS.md).
