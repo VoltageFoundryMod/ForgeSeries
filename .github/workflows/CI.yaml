@@ -239,45 +239,50 @@ jobs:
 
   # ── VCV plugin packages: macOS ───────────────────────────────────────────────
   # Apple targets are not in the container: cross-compiling them needs the real
-  # SDK, so they are built on a mac runner instead. Both architectures come from
-  # the same runner via CROSS_COMPILE, so the runner's own architecture does not
-  # decide what ships.
+  # SDK, so they are built on a mac runner instead. Both architectures build in
+  # one job via CROSS_COMPILE: hosted Macs are scarce, and a second job can be
+  # cancelled after waiting 15 minutes for one.
   vcv-package-mac:
-    name: VCV plugin (mac-${{ matrix.arch }})
-    runs-on: macos-15
-
-    strategy:
-      fail-fast: false
-      matrix:
-        arch: [x64, arm64]
+    name: VCV plugin (mac-x64, mac-arm64)
+    runs-on: macos-26
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Download Rack SDK
+      - name: Download Rack SDKs
         run: |
-          curl -sSLo Rack-SDK.zip \
-            "https://vcvrack.com/downloads/Rack-SDK-${RACK_SDK_VERSION}-mac-${{ matrix.arch }}.zip"
-          unzip -q Rack-SDK.zip -d "$HOME"
+          for arch in x64 arm64; do
+            curl -sSfLo "Rack-SDK-$arch.zip" \
+              "https://vcvrack.com/downloads/Rack-SDK-${RACK_SDK_VERSION}-mac-$arch.zip"
+            unzip -q "Rack-SDK-$arch.zip" -d "$HOME/rack-$arch"
+          done
 
       # Through the root Makefile, like every other job here, so CI and a
       # developer run the same recipe. No `make dep` step: this plugin declares
       # no DEPS, and the toolchain image covers that case for the other targets.
+      #
+      # Cleaning between architectures drops the other one's objects, and dist/
+      # with them, so each package is moved out first.
       - name: Build and package plugin
         run: |
-          case "${{ matrix.arch }}" in
-            x64)   export CROSS_COMPILE=x86_64-apple-darwin ;;
-            arm64) export CROSS_COMPILE=arm64-apple-darwin ;;
-          esac
-          make vcv-dist RACK_DIR="$HOME/Rack-SDK"
-          echo "Built architecture: $(lipo -archs vcv/plugin.dylib)"
+          mkdir -p packages
+          build() {
+            local arch=$1 cpu=$2 sdk="$HOME/rack-$1/Rack-SDK"
+            export CROSS_COMPILE="$cpu-apple-darwin"
+            make -C vcv clean RACK_DIR="$sdk"
+            make vcv-dist RACK_DIR="$sdk"
+            lipo vcv/plugin.dylib -verify_arch "$cpu"
+            mv vcv/dist/*-"mac-$arch".vcvplugin packages/
+          }
+          build x64 x86_64
+          build arm64 arm64
 
-      - name: Upload plugin package
+      - name: Upload plugin packages
         uses: actions/upload-artifact@v7
         with:
-          name: vcvplugin-mac-${{ matrix.arch }}
-          path: vcv/dist/*.vcvplugin
+          name: vcvplugin-mac
+          path: packages/*.vcvplugin
           if-no-files-found: error
 
   # ── Release ──────────────────────────────────────────────────────────────────
